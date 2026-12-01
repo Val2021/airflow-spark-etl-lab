@@ -1,13 +1,15 @@
 [project]
 name = "airflow-spark-etl-lab"
 version = "0.1.0"
-description = "Add your description here"
+description = "ETL pipeline and performance benchmarking with Airflow, PySpark, AWS S3 and MLflow."
 readme = "README.md"
 authors = [
     { name = "Val Araujo", email = "val.spminas@gmail.com" }
 ]
-requires-python = ">=3.12"
-dependencies = []
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pyspark>=4.0,<4.1",
+]
 
 [project.scripts]
 airflow-spark-etl-lab = "airflow_spark_etl_lab:main"
