@@ -8,7 +8,9 @@ authors = [
 ]
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "psycopg[binary]>=3.3.9",
     "pyspark>=4.0,<4.1",
+    "python-dotenv>=1.2.4",
 ]
 
 [project.scripts]
