@@ -21,7 +21,7 @@ def create_spark_session():
     )
 
 
-def extract_data(spark):
+def extract_data(spark, num_partitions=1):
     host = os.environ["POSTGRES_HOST"]
     port = os.environ["POSTGRES_PORT"]
     database = os.environ["POSTGRES_DB"]
@@ -40,7 +40,7 @@ def extract_data(spark):
         .option("partitionColumn", "id")
         .option("lowerBound", "1")
         .option("upperBound", "100001")
-        .option("numPartitions", "2")
+        .option("numPartitions", str(num_partitions))
         .load()
     )
 
@@ -51,7 +51,7 @@ def main():
     try:
         start = perf_counter()
 
-        df = extract_data(spark)
+        df = extract_data(spark, num_partitions=2)
         df.cache()
 
         total = df.count()
