@@ -15,7 +15,14 @@ def create_spark_session():
         .config("spark.driver.memory", "1g")
         .config(
             "spark.jars.packages",
-            "org.postgresql:postgresql:42.7.5",
+            ",".join([
+                "org.postgresql:postgresql:42.7.5",
+                "org.apache.hadoop:hadoop-aws:3.4.1",
+            ]),
+        )
+        .config(
+            "spark.hadoop.fs.s3a.endpoint.region",
+            "us-east-1",
         )
         .getOrCreate()
     )
@@ -51,7 +58,7 @@ def main():
     try:
         start = perf_counter()
 
-        df = extract_data(spark, num_partitions=2)
+        df = extract_data(spark, num_partitions=4)
         df.cache()
 
         total = df.count()
