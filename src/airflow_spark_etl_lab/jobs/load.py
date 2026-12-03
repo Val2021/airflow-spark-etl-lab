@@ -60,7 +60,6 @@ def main():
         transformed_df.unpersist()
 
         print(f"Spark UI: {spark.sparkContext.uiWebUrl}")
-        input("Press Enter to stop Spark...")
 
     finally:
         spark.stop()

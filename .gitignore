@@ -12,3 +12,6 @@ mlartifacts/
 *.sqlite3
 data/
 logs/
+# Airflow
+.venv-airflow/
+.airflow/
